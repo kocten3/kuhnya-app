@@ -1,1 +1,57 @@
-index.html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="КухняСделка">
+  <meta name="theme-color" content="#1c1c1e">
+  <link rel="manifest" href="manifest.json">
+  <title>КухняСделка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍳 КухняСделка</h1>
+    <span id="timer">⏱ 00:00</span>
+  </header>
+
+  <main>
+    <section class="client-card">
+      <h2>Клиент</h2>
+      <input id="clientName" placeholder="Имя">
+      <input id="clientPhone" placeholder="Телефон">
+      <input id="clientBudget" placeholder="Бюджет, ₽">
+      <textarea id="clientNotes" placeholder="Заметки (размер кухни, состав семьи...)"></textarea>
+      
+      <h3>Болевые точки</h3>
+      <div id="painButtons"></div>
+      
+      <h3>Активные боли</h3>
+      <ul id="activePains"></ul>
+    </section>
+
+    <section class="hint-panel">
+      <h2>💡 Подсказка сейчас</h2>
+      <div id="hintBox" class="hint-box">
+        Выберите болевую точку слева — появится сценарий.
+      </div>
+
+      <h2>🎯 Фразы для закрытия</h2>
+      <div id="closePhrases"></div>
+
+      <button id="generateOffer">📄 Сформировать экспресс-КП на сегодня</button>
+      <div id="offerOutput"></div>
+    </section>
+  </main>
+
+  <script src="scenarios.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
