@@ -1,4 +1,4 @@
-const CACHE = 'kuhnya-v2';
+const CACHE = 'kuhnya-v4';
 const FILES = ['./index.html','./style.css','./app.js','./scenarios.js','./manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
