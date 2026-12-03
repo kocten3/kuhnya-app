@@ -8,24 +8,36 @@
   <meta name="apple-mobile-web-app-title" content="КухняСделка">
   <meta name="theme-color" content="#1c1c1e">
   <link rel="manifest" href="manifest.json">
-  <title>КухняСделка</title>
+  <title>КухняСделка Pro</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>🍳 КухняСделка</h1>
-    <span id="timer">⏱ 00:00</span>
+    <h1>🍳 КухняСделка <span style="font-size:12px; background:#ff3b30; padding:2px 6px; border-radius:4px; vertical-align:middle;">PRO</span></h1>
+    <div id="urgency" class="urgency-badge">🔥 Акция до 18:00</div>
   </header>
+
+  <!-- Блок сохранения клиентов -->
+  <div class="client-manager">
+    <button id="btnNewClient" class="btn-secondary">+ Новый клиент</button>
+    <select id="savedClientsSelect">
+      <option value="">-- Сохраненные клиенты --</option>
+    </select>
+  </div>
 
   <main>
     <section class="client-card">
-      <h2>Клиент</h2>
-      <input id="clientName" placeholder="Имя">
-      <input id="clientPhone" placeholder="Телефон">
+      <h2>Карточка клиента</h2>
+      <input id="clientName" placeholder="Имя клиента">
+      <input id="clientPhone" placeholder="Телефон / WhatsApp">
       <input id="clientBudget" placeholder="Бюджет, ₽">
-      <textarea id="clientNotes" placeholder="Заметки (размер кухни, состав семьи...)"></textarea>
+      <textarea id="clientNotes" placeholder="Заметки (размер, стиль, сроки...)"></textarea>
       
-      <h3>Болевые точки</h3>
+      <div class="save-action">
+        <button id="btnSaveClient" class="btn-primary">💾 Сохранить клиента</button>
+      </div>
+
+      <h3>Болевые точки / Возражения</h3>
       <div id="painButtons"></div>
       
       <h3>Активные боли</h3>
@@ -33,6 +45,10 @@
     </section>
 
     <section class="hint-panel">
+      <div id="urgency-timer" class="timer-box">
+        ⏳ Фиксация цены: <span id="countdown">15:00</span>
+      </div>
+
       <h2>💡 Подсказка сейчас</h2>
       <div id="hintBox" class="hint-box">
         Выберите болевую точку слева — появится сценарий.
@@ -41,7 +57,11 @@
       <h2>🎯 Фразы для закрытия</h2>
       <div id="closePhrases"></div>
 
-      <button id="generateOffer">📄 Сформировать экспресс-КП на сегодня</button>
+      <div class="close-actions">
+        <button id="btnBookSlot" class="btn-warning">📅 Забронировать слот на замер</button>
+        <button id="generateOffer" class="btn-primary">📄 Сформировать КП (текст для WhatsApp)</button>
+      </div>
+      
       <div id="offerOutput"></div>
     </section>
   </main>
